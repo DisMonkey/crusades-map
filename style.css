@@ -1,0 +1,34 @@
+:root{
+  --bg:#0b0f14; --panel:#ffffff; --text:#0b0f14; --muted:#5c6773;
+  --red:#e74c3c; --blue:#2980b9; --green:#27ae60; --card:#ffffff;
+}
+*{box-sizing:border-box}
+html,body,#map{height:100%;margin:0}
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:#fff}
+
+/* Top bar */
+.topbar{position:fixed;z-index:1001;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(11,15,20,.75);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:8px}
+.brand strong{letter-spacing:.3px}
+.badge{border-radius:8px;padding:2px 8px;background:#ff0033;color:#fff;font-weight:700}
+.hide{display:none}
+.controls{display:flex;gap:8px;align-items:center}
+.controls input,.controls select,.controls button{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:6px 10px}
+#map{position:fixed;top:46px;bottom:0;left:0;right:340px}
+
+/* Side panel */
+#panel{position:fixed;top:46px;right:0;bottom:0;width:340px;background:var(--panel);color:var(--text);z-index:1000;padding:12px 12px 0;overflow:auto;border-left:1px solid rgba(0,0,0,.08)}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.legend{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.chip{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}
+.chip.red{background:var(--red)} .chip.blue{background:var(--blue)} .chip.green{background:var(--green)}
+.card{background:var(--card);border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.08);padding:10px 12px;margin:10px 0;border:1px solid rgba(0,0,0,.08)}
+.card .title{margin:.2rem 0 .1rem;font-size:15px}
+.card .meta{margin:.1rem 0;color:var(--muted);font-size:12px}
+.card .city{margin:0 0 .3rem}
+.card .links a{margin-right:10px}
+.card .links a.btn{display:inline-block;padding:4px 8px;border-radius:8px;background:#0b65c2;color:#fff;text-decoration:none}
+
+/* Airplane icon */
+.airplane{width:30px;height:30px;transform-origin:50% 50%;
+  background-repeat:no-repeat;background-size:contain;background-image:url('assets/plane.svg')}

@@ -1,0 +1,11 @@
+{
+  "name": "cruzadas-jodm-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "node tools/scrape.mjs",
+    "validate": "node -e \"const Ajv = require('ajv');\""
+  },
+  "dependencies": {}
+}

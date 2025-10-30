@@ -1,0 +1,15 @@
+[
+  {
+    "title": "Crusada Santo Domingo 2025",
+    "start_date": "2025-11-15",
+    "end_date": "2025-11-17",
+    "city": "Santo Domingo, Dominican Republic",
+    "lat": 18.4861,
+    "lng": -69.9312,
+    "type": "crusade",
+    "google_maps_url": "https://maps.google.com/?q=Santo%20Domingo",
+    "youtube_watch_url": null,
+    "ics_url": "data/ics/Crusada_Santo_Domingo_2025.ics",
+    "live": false
+  }
+]

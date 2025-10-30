@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cruzadas JODM — Mapa Interactivo</title>
+  <meta name="description" content="Mapa vivo de las Cruzadas JODM — auto-actualizado desde el sitio oficial.">
+  <meta property="og:title" content="Cruzadas JODM — Mapa Interactivo" />
+  <meta property="og:description" content="Mapa vivo de las Cruzadas JODM — auto-actualizado, con avión animado y 'LIVE NOW'." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://{s}.tile.openstreetmap.org" crossorigin />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>✝</span>
+      <strong>Cruzadas JODM</strong>
+      <small id="liveBadge" class="badge hide">🔴 LIVE NOW</small>
+    </div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Buscar / Search…" />
+      <select id="filter">
+        <option value="upcoming">Próximas / Upcoming</option>
+        <option value="past">Pasadas / Past</option>
+        <option value="all">Todas / All</option>
+      </select>
+      <select id="lang">
+        <option value="es" selected>ES</option>
+        <option value="en">EN</option>
+      </select>
+      <button id="resetView" title="Fit to data">⤢</button>
+    </div>
+  </header>
+
+  <div id="map"></div>
+
+  <aside id="panel" aria-live="polite">
+    <div class="row">
+      <label>✈ Plane speed:</label>
+      <input type="range" id="speed" min="80" max="900" value="240" />
+      <span id="speedVal">240</span> km/h
+    </div>
+    <div class="row">
+      <button id="play">▶ Play</button>
+      <button id="pause">⏸ Pause</button>
+      <button id="reset">⟳ Reset</button>
+    </div>
+    <div class="legend">
+      <span class="chip red"></span> Cruzada / Crusade
+      <span class="chip blue"></span> Otro / Other
+      <span class="chip green"></span> Hoy / Today
+    </div>
+    <div id="list"></div>
+  </aside>
+
+  <template id="card">
+    <article class="card">
+      <h3 class="title"></h3>
+      <p class="meta"></p>
+      <p class="city"></p>
+      <div class="links"></div>
+    </article>
+  </template>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
